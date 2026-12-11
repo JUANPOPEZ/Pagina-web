@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --color-midnight: #0B1522;
+  --color-elevated: #101E30;
+  --color-petrol: #1B3B4B;
+  --color-gold: #D4AF37;
+  --color-champagne: #F1D58B;
+  --color-ivory: #F5F2EB;
+  --color-silver: #9BA8B7;
+}
+
+:root {
+  --bg-primary: #0B1522;
+  --bg-secondary: #101E30;
+  --accent-petrol: #1B3B4B;
+  --gold-primary: #D4AF37;
+  --gold-champagne: #F1D58B;
+  --text-primary: #F5F2EB;
+  --text-secondary: #9BA8B7;
+  --border-subtle: rgba(212, 175, 55, 0.22);
+}
+
+html {
+  background-color: #0B1522;
+  color: #F5F2EB;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  background-color: #0B1522;
+  color: #F5F2EB;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+  max-width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, .font-editorial {
+  font-family: var(--font-playfair), Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+/* Textura sutil de papel fino (Grain Overlay) */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Tarjeta Glassmorphism Ejecutivo */
+.glass-card {
+  background: rgba(16, 30, 48, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* Degradado dorado metálico oficial */
+.btn-gold-metallic {
+  background: linear-gradient(135deg, #D4AF37 0%, #F1D58B 50%, #C59B27 100%);
+  color: #0B1522;
+}
+
+.btn-gold-metallic:hover {
+  box-shadow: 0 10px 34px -6px rgba(212, 175, 55, 0.45);
+}
+
+/* Selección de texto elegante */
+::selection {
+  background: rgba(212, 175, 55, 0.28);
+  color: #F5F2EB;
+}
