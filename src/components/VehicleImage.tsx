@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { CarFront, Bike } from "lucide-react";
 import { LUXURY_EASE } from "@/lib/constants";
@@ -27,14 +28,6 @@ export function VehicleImage({
   priority = false,
 }: VehicleImageProps) {
   const [hasError, setHasError] = useState(false);
-  const imgRef = useRef<HTMLImageElement>(null);
-
-  useEffect(() => {
-    const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth === 0) {
-      setHasError(true);
-    }
-  }, [src]);
 
   const Icon = category === "Automóvil" ? CarFront : Bike;
 
@@ -63,13 +56,14 @@ export function VehicleImage({
   if (!animateReveal) {
     return (
       <div className={`relative h-full w-full overflow-hidden ${className}`}>
-        <img
-          ref={imgRef}
+        <Image
           src={src}
           alt={alt}
-          loading={priority ? "eager" : "lazy"}
+          fill
+          priority={priority}
+          sizes="(max-width: 768px) 100vw, 768px"
           onError={() => setHasError(true)}
-          className={`h-full w-full object-cover object-center ${imageClassName}`}
+          className={`object-cover object-center ${imageClassName}`}
         />
       </div>
     );
@@ -83,18 +77,23 @@ export function VehicleImage({
       transition={{ duration: 0.95, ease: LUXURY_EASE }}
       className={`relative h-full w-full overflow-hidden ${className}`}
     >
-      <motion.img
-        ref={imgRef}
-        src={src}
-        alt={alt}
-        loading={priority ? "eager" : "lazy"}
-        onError={() => setHasError(true)}
+      <motion.div
         initial={{ scale: 1.12 }}
         whileInView={{ scale: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 1.25, ease: LUXURY_EASE }}
-        className={`h-full w-full object-cover object-center ${imageClassName}`}
-      />
+        className="relative h-full w-full"
+      >
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          priority={priority}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          onError={() => setHasError(true)}
+          className={`object-cover object-center ${imageClassName}`}
+        />
+      </motion.div>
     </motion.div>
   );
 }
